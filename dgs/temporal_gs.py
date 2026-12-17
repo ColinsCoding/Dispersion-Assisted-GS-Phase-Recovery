@@ -21,10 +21,10 @@ CORE IDEA (paper Fig. 2):
     7. Reverse back:   same steps swapping D1 <-> D2, f1 <-> f2
     8. Repeat
 
-  DIVERSITY REQUIREMENT (paper Fig. 4):
-    D2/D1 ratio should be >= 1.33 for good convergence.
-    At D2/D1=1.05, ghost peaks appear (poor diversity).
-    At D2/D1=3, near-perfect recovery in 20 iterations.
+  DIVERSITY (paper Fig. 4):
+    The paper says the two measurements need enough diversity, and shows ghost peaks
+    at D2/D1 = 1.05 and smaller ripples at 1.33 and 3 (20 iterations). It states no
+    threshold; the 1.33 used below is this code's choice, from the middle trace in Fig. 4.
 
   NEAR-FIELD vs FAR-FIELD (from paper):
     Far-field:   |D|*z >> 1/(2c) * (lambda/Delta_lambda)^2
@@ -85,7 +85,7 @@ def temporal_gs(f1_t: np.ndarray,
     D2    : dispersion parameter at measurement 2 (s^2)
     dt_s  : time step (s)
     n_iter: number of full iterations (each = forward + reverse half)
-    diversity_warn: warn if D2/D1 < 1.33 (paper recommends >= 1.33)
+    diversity_warn: warn if D2/D1 < 1.33 (this code's threshold, not stated in the paper)
 
     Returns
     -------
@@ -114,7 +114,7 @@ def temporal_gs(f1_t: np.ndarray,
         import warnings
         warnings.warn(
             f"D2/D1={diversity:.2f} < 1.33: low diversity -> ghost peaks. "
-            "Paper recommends D2/D1 >= 1.33 (Fig. 4).", UserWarning, stacklevel=2
+            "Paper Fig. 4 shows ghost peaks at D2/D1 = 1.05.", UserWarning, stacklevel=2
         )
 
     omega = 2 * np.pi * np.fft.fftfreq(n, d=dt_s)
@@ -318,7 +318,7 @@ def temporal_gs_sympy_5():
     eq3 = sp.Eq(sp.Symbol("u_new(t)"),
                 f1(t) * sp.exp(sp.I * phi_est(t)))
 
-    # 4. Diversity requirement: D2/D1 >= 1.33 for convergence
+    # 4. Diversity ratio D2/D1 (paper Fig. 4 compares 1.05, 1.33 and 3)
     eq4 = sp.Eq(sp.Symbol("diversity"), D2 / D1)
 
     # 5. Spectrum recovery (remove D1 phase from converged estimate)

@@ -32,7 +32,8 @@ def _check_dispersion(D, name='D'):
         import warnings
         warnings.warn(
             f"|{name}|={abs(D):.1f} < 100. GS convergence requires |D| ≥ 5000 (normalized). "
-            f"Physical: -695 ps/nm → D_norm ≈ -5000. Current value will likely stagnate.",
+            f"D is in normalized units (the map to ps/nm depends on sample rate and bandwidth). "
+            f"Current value will likely stagnate.",
             stacklevel=3,
         )
     return D
@@ -231,12 +232,11 @@ def make_qpsk_measurements(n_symbols=64, sps=8, D1=-5000.0, D2=-5750.0,
     """
     Simulate the system in Fig. 5(a) of the paper with a smooth unit-amplitude signal.
 
-    D1, D2 are dimensionless normalized dispersion parameters.  In physical
-    units, the paper used D = −695/−800 ps/nm (DCF fiber); those translate to
-    D_norm ≈ −5000/−5750 for a 1 GHz-sampled, ~125-harmonic signal at N=1024.
-    The ratio D2/D1 = 1.15 matches the paper.  GS requires |D| ≳ 5000 at these
-    signal parameters; smaller D leaves I1 ≈ I2 (near-zero diversity) and the
-    alternating projections stagnate.
+    D1, D2 are dimensionless normalized dispersion parameters, not ps/nm. The
+    paper's experiment (Fig. 5) used D1 ≈ −695 and D2 ≈ −800 ps/nm; the default
+    ratio D2/D1 = 1.15 matches that ratio, but no conversion of the absolute values
+    to these normalized units is claimed. Small |D| leaves I1 ≈ I2 (near-zero
+    diversity) and the alternating projections stagnate.
 
     Returns
     -------

@@ -18,7 +18,7 @@ CORE IDEA:
 
 APPLICATIONS:
   - Real-time spectroscopy (GHz repetition rate)
-  - Optical rogue wave detection (RogueGuard project)
+  - Optical rogue wave detection
   - Single-shot measurements of ultrafast events
   - Dispersive Fourier transform spectroscopy (DFTS)
 
